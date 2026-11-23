@@ -23,6 +23,8 @@
 // leggen met het initializeren van een object. Eenmaal een blauwdruk, kan de 'constructor' (het bouwbedrijf)
 // vrij gemakkelijk nieuwe huizen neerzetten.
 
+namespace Spaceships;             //namespace gemaakt.
+
 class Spaceship
 {
     // Properties
