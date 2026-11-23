@@ -3,7 +3,11 @@
 // de include_once te gebruiken. Dit zorgt voor een extra stukje bescherming tegen fouten, namelijk dat het bestand
 // maar 1x wordt toegevoegd. Dus als de code al een keer is toegevoegd, dan wordt dat niet nog een keer gedaan. Een
 // zogenaamde include loop wordt hiermee voorkomen.
-include_once 'Spaceship.php';
+
+use Spaceships\Spaceship;
+use Spaceships\FighterShip;
+
+require_once __DIR__ . '/../vendor/autoload.php';
 ?>
 
 <!doctype html>
