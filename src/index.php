@@ -84,12 +84,40 @@ require_once __DIR__ . '/../vendor/autoload.php';
             echo $place . ". " . $name . " (" . $score . " punten)<br>";
             $place++;
         }
+        $labels = array_keys($scores);
+        $damageData = array_map(fn($n) => $result['damage'][$n], $labels);
+        $scoreData = array_values($scores);
 
         
 
         echo "The end of the code has been reached.<br>";
         ?>
     </p>
+    <div style="width: 500px"><canvas id="schadeChart"></canvas></div>
+    <div style="width: 500px"><canvas id="scoreChart"></canvas></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script>
+        const namen = <?= json_encode($labels) ?>;
+        const schade = <?= json_encode($damageData) ?>;
+        const scores = <?= json_encode($scoreData) ?>;
+
+        new Chart(document.getElementById('schadeChart'), {
+            type: 'bar',
+            data: {
+                labels: namen,
+                datasets: [{ label: 'Schade per vloot', data: schade }]
+            }
+        });
+
+        new Chart(document.getElementById('scoreChart'), {
+            type: 'bar',
+            data: {
+                labels: namen,
+                datasets: [{ label: 'Score (ranking)', data: scores }]
+            }
+        });
+    </script>
 </body>
 
 </html>
