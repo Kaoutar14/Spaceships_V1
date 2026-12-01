@@ -9,6 +9,7 @@ use Spaceships\FighterShip;
 use Spaceships\Fleet;
 use Spaceships\BomberShip;
 use Spaceships\FleetRandomizer;
+use Spaceships\Battle;
 
 require_once __DIR__ . '/../vendor/autoload.php';
 ?>
@@ -34,8 +35,10 @@ require_once __DIR__ . '/../vendor/autoload.php';
         $ship1 = new Spaceship(); // spaceship? 
         $fighter = new FighterShip();
         $randomizer = new FleetRandomizer();
-        $red = $randomizer->generate("Rode vloot", 5);
+         $red = $randomizer->generate("Rode vloot", 5);
         $blue = $randomizer->generate("Blauwe vloot", 5);
+
+       
 
         echo "fighter ammo: " . $fighter->ammo . "<br>";
         echo "special damage: " .  $fighter->specialDamage . "<br>"; 
@@ -62,6 +65,15 @@ require_once __DIR__ . '/../vendor/autoload.php';
             foreach ($fleet->getShips() as $ship) {
                 echo get_class($ship) . "<br>";
             }
+        }
+
+        $battle = new Battle();
+        $result = $battle->fight($red, $blue);
+        
+        echo "<br><b>Winnaar: " . $result['winner'] . "</b><br>";
+        echo "Rondes: " . $result['rounds'] . "<br>";
+        foreach ($result['damage'] as $name => $dmg) {
+            echo $name . ": schade " . $dmg . ", levend " . $result['alive'][$name] . "<br>";
         }
 
         

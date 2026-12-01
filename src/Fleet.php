@@ -26,4 +26,8 @@ class Fleet
     {
         return $this->name;
     }
+        public function getAliveShips(): array
+    {
+        return array_values(array_filter($this->ships, fn(Spaceship $s) => $s->isAlive));
+    }
 }
