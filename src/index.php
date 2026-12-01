@@ -42,7 +42,7 @@ require_once __DIR__ . '/../vendor/autoload.php';
 
         echo "fighter ammo: " . $fighter->ammo . "<br>";
         echo "special damage: " .  $fighter->specialDamage . "<br>"; 
-
+        use Spaceships\Ranking;
         // Haal simpel een eigenschap op (public) en toon dit.
         echo $ship1->ammo . "<br>";   // ammmo
         // Maak een tweede instantie nu custom.
@@ -69,11 +69,20 @@ require_once __DIR__ . '/../vendor/autoload.php';
 
         $battle = new Battle();
         $result = $battle->fight($red, $blue);
-        
+
         echo "<br><b>Winnaar: " . $result['winner'] . "</b><br>";
         echo "Rondes: " . $result['rounds'] . "<br>";
         foreach ($result['damage'] as $name => $dmg) {
             echo $name . ": schade " . $dmg . ", levend " . $result['alive'][$name] . "<br>";
+        }
+        $ranking = new Ranking();
+        $scores = $ranking->calculate($result);
+
+        echo "<br><b>Ranking</b><br>";
+        $place = 1;
+        foreach ($scores as $name => $score) {
+            echo $place . ". " . $name . " (" . $score . " punten)<br>";
+            $place++;
         }
 
         
