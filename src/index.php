@@ -8,6 +8,8 @@ use Spaceships\Spaceship;
 use Spaceships\FighterShip;
 use Spaceships\Fleet;
 use Spaceships\BomberShip;
+use Spaceships\FleetRandomizer;
+
 require_once __DIR__ . '/../vendor/autoload.php';
 ?>
 
@@ -31,7 +33,9 @@ require_once __DIR__ . '/../vendor/autoload.php';
         // 10x. Als je op de eerste kopie een kras zet met een pen, verschijnt die kras dan ook op de overige 9 kopieën?
         $ship1 = new Spaceship(); // spaceship? 
         $fighter = new FighterShip();
-        $fleet = new Fleet("Rode vloot");
+        $randomizer = new FleetRandomizer();
+        $red = $randomizer->generate("Rode vloot", 5);
+        $blue = $randomizer->generate("Blauwe vloot", 5);
 
         echo "fighter ammo: " . $fighter->ammo . "<br>";
         echo "special damage: " .  $fighter->specialDamage . "<br>"; 
@@ -52,11 +56,13 @@ require_once __DIR__ . '/../vendor/autoload.php';
         // Aantonen dat het is gelukt.
         echo "Ship1 ammo: " . $ship1->ammo . "<br>";
         echo "Ship2 HP: " . $ship2->hitPoints . "<br>";
-        $fleet->addShip(new FighterShip());
-        $fleet->addShip(new BomberShip());
 
-        echo $fleet->getName(). " heeft " . count($fleet->getShips()) . " schepen. <br>";
-
+        foreach ([$red, $blue] as $fleet) {
+            echo "<b>" . $fleet->getName() . "</b><br>";
+            foreach ($fleet->getShips() as $ship) {
+                echo get_class($ship) . "<br>";
+            }
+        }
 
         
 
